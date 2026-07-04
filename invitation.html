@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة زفاف — محمود وأماني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     TOKENS — عدّل الألوان والخطوط من هنا لو حبيت
+     ========================================================= */
+  :root{
+    --cream:      #FBF6EF;
+    --cream-deep: #F3E9DA;
+    --gold:       #C9A961;
+    --gold-deep:  #A5813C;
+    --blush:      #E7C9C9;
+    --ink:        #4A3F35;
+    --ink-soft:   #7A6C5D;
+    --line:       rgba(169,129,60,0.35);
+
+    --font-display: 'Aref Ruqaa', serif;
+    --font-body:    'Tajawal', sans-serif;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-body);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* خلفية زخرفية ناعمة — نقوش وردية مرسومة بـ SVG، بدون أي صور خارجية */
+  .bg-ornaments{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    opacity:0.5;
+  }
+  .bg-ornaments svg{ position:absolute; }
+
+  section{
+    position:relative; z-index:1;
+    min-height:100vh;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    text-align:center;
+    padding: 60px 24px;
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform: translateY(24px); transition: opacity 1s ease, transform 1s ease; }
+  .reveal.in{ opacity:1; transform: translateY(0); }
+
+  /* ---------- divider ---------- */
+  .divider{ display:flex; align-items:center; gap:14px; margin: 22px 0; }
+  .divider .line{ width:52px; height:1px; background:var(--line); }
+  .divider .diamond{
+    width:8px; height:8px; background:var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* ================= HERO / OPENING ================= */
+  #opening{
+    background: radial-gradient(ellipse at 50% 30%, var(--cream-deep) 0%, var(--cream) 65%);
+  }
+  .bismillah{
+    font-family: var(--font-display);
+    font-size: clamp(26px, 4vw, 40px);
+    color: var(--gold-deep);
+    letter-spacing:1px;
+    animation: fadeDown 1.6s ease both;
+  }
+  .opening-sub{
+    margin-top:18px;
+    font-weight:300;
+    color: var(--ink-soft);
+    font-size: 15px;
+    letter-spacing: 3px;
+    animation: fadeDown 1.6s ease .3s both;
+  }
+  @keyframes fadeDown{
+    from{ opacity:0; transform: translateY(-18px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+  .scroll-hint{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    font-size:12px; color:var(--ink-soft); letter-spacing:2px;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{ transform:translate(-50%,0);} 50%{ transform:translate(-50%,8px);} }
+
+  /* ================= NAMES ================= */
+  #names{ background: var(--cream); }
+  .names-wrap{ display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .name{
+    font-family: var(--font-display);
+    font-size: clamp(48px, 11vw, 96px);
+    line-height:1.1;
+    color: var(--ink);
+  }
+  .amp{
+    font-family: var(--font-display);
+    font-size: clamp(30px, 6vw, 50px);
+    color: var(--gold);
+    margin: 6px 0;
+  }
+  .invite-phrase{
+    max-width: 560px;
+    margin-top: 34px;
+    font-weight:300;
+    font-size: clamp(16px, 2.4vw, 19px);
+    line-height:2;
+    color: var(--ink-soft);
+  }
+
+  /* ================= COUNTDOWN ================= */
+  #countdown{ background: var(--cream-deep); }
+  .eyebrow{
+    font-size:13px; letter-spacing:4px; color:var(--gold-deep); font-weight:500; margin-bottom:6px;
+  }
+  .count-title{ font-family:var(--font-display); font-size: clamp(28px,4vw,38px); margin-bottom:36px; }
+  .count-grid{ display:flex; gap: clamp(14px,3vw,34px); flex-wrap:wrap; justify-content:center; }
+  .count-box{
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    width: 92px; height: 96px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    box-shadow: 0 6px 22px rgba(165,129,60,0.08);
+  }
+  .count-num{ font-family:var(--font-display); font-size: 34px; color:var(--gold-deep); }
+  .count-label{ font-size:12px; color:var(--ink-soft); margin-top:4px; letter-spacing:1px; }
+
+  /* ================= DETAILS ================= */
+  #details{ background: var(--cream); }
+  .details-title{ font-family:var(--font-display); font-size: clamp(28px,4vw,38px); margin-bottom:8px; }
+  .details-sub{ color:var(--ink-soft); font-weight:300; margin-bottom:40px; }
+  .details-grid{
+    display:grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 22px; max-width: 720px; width:100%;
+  }
+  .detail-card{
+    background: var(--cream-deep);
+    border-radius: 10px;
+    padding: 26px 18px;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    transition: transform .4s ease, box-shadow .4s ease;
+  }
+  .detail-card:hover{ transform: translateY(-6px); box-shadow: 0 14px 30px rgba(165,129,60,0.15); }
+  .detail-card svg{ width:30px; height:30px; stroke:var(--gold-deep); }
+  .detail-label{ font-size:12px; color:var(--ink-soft); letter-spacing:1px; }
+  .detail-value{ font-weight:700; font-size:16px; color:var(--ink); }
+
+  .map-btn{
+    margin-top: 42px;
+    display:inline-flex; align-items:center; gap:10px;
+    background: var(--gold-deep);
+    color: var(--cream);
+    text-decoration:none;
+    padding: 15px 36px;
+    border-radius: 999px;
+    font-weight:500;
+    letter-spacing: .5px;
+    box-shadow: 0 10px 26px rgba(165,129,60,0.28);
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .map-btn:hover{ transform: translateY(-3px); box-shadow: 0 14px 32px rgba(165,129,60,0.36); }
+
+  /* ================= RSVP ================= */
+  #rsvp{ background: var(--cream-deep); }
+  .rsvp-form{
+    width:100%; max-width: 420px;
+    display:flex; flex-direction:column; gap:18px;
+    margin-top: 30px;
+  }
+  .field{ display:flex; flex-direction:column; gap:8px; text-align:right; }
+  .field label{ font-size:13px; color:var(--ink-soft); letter-spacing:.5px; }
+  .field input, .field select{
+    font-family: var(--font-body);
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 13px 16px;
+    font-size: 15px;
+    color: var(--ink);
+    outline:none;
+    transition: border-color .3s ease;
+  }
+  .field input:focus, .field select:focus{ border-color: var(--gold-deep); }
+  .rsvp-btn{
+    margin-top:8px;
+    background: var(--gold);
+    color:#fff;
+    border:none;
+    padding:15px;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-weight:700;
+    font-size:15px;
+    letter-spacing:.5px;
+    cursor:pointer;
+    transition: background .3s ease, transform .3s ease;
+  }
+  .rsvp-btn:hover{ background: var(--gold-deep); transform: translateY(-2px); }
+  .rsvp-success{
+    display:none;
+    margin-top:18px;
+    color: var(--gold-deep);
+    font-weight:500;
+  }
+  .rsvp-success.show{ display:block; animation: fadeDown .6s ease both; }
+
+  /* ================= CLOSING ================= */
+  #closing{ background: var(--cream); }
+  .closing-text{
+    font-family: var(--font-display);
+    font-size: clamp(24px,4vw,34px);
+    max-width: 560px;
+    line-height:1.9;
+    color: var(--ink);
+  }
+  .closing-names{
+    margin-top:22px; font-size:14px; letter-spacing:3px; color:var(--ink-soft);
+  }
+
+  /* ---------- music toggle ---------- */
+  .music-toggle{
+    position: fixed; bottom: 22px; left: 22px; z-index:10;
+    width: 52px; height:52px; border-radius:50%;
+    background: var(--gold);
+    border: none; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 8px 22px rgba(165,129,60,0.35);
+    transition: transform .3s ease;
+  }
+  .music-toggle:hover{ transform: scale(1.08); }
+  .music-toggle svg{ width:22px; height:22px; fill:#fff; }
+  .music-toggle.playing .music-bars span{ animation-play-state: running; }
+  .music-bars{ display:flex; align-items:flex-end; gap:2px; height:16px; }
+  .music-bars span{
+    width:3px; background:#fff; border-radius:2px;
+    animation: barPulse 0.9s ease-in-out infinite;
+    animation-play-state: paused;
+  }
+  .music-bars span:nth-child(1){ height:6px; animation-delay:0s; }
+  .music-bars span:nth-child(2){ height:14px; animation-delay:.15s; }
+  .music-bars span:nth-child(3){ height:9px; animation-delay:.3s; }
+  @keyframes barPulse{ 0%,100%{ transform:scaleY(.4);} 50%{ transform:scaleY(1);} }
+
+  @media (max-width:480px){
+    .count-box{ width:74px; height:82px; }
+    .count-num{ font-size:26px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001s !important; transition-duration:.001s !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- خلفية زخرفية ناعمة (SVG مرسوم يدويًا، بدون صور خارجية) -->
+<div class="bg-ornaments">
+  <svg width="220" height="220" style="top:-40px; right:-40px;" viewBox="0 0 220 220">
+    <g fill="none" stroke="#C9A961" stroke-width="1">
+      <circle cx="110" cy="110" r="90"/>
+      <circle cx="110" cy="110" r="70"/>
+      <path d="M110 20 C 90 60, 90 160, 110 200" />
+      <path d="M110 20 C 130 60, 130 160, 110 200" />
+    </g>
+  </svg>
+  <svg width="260" height="260" style="bottom:-60px; left:-60px;" viewBox="0 0 260 260">
+    <g fill="none" stroke="#E7C9C9" stroke-width="1.2">
+      <circle cx="130" cy="130" r="100"/>
+      <path d="M30 130 Q130 30 230 130 Q130 230 30 130 Z"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ================= 1) شاشة افتتاحية ================= -->
+<section id="opening">
+  <div class="bismillah">بسم الله الرحمن الرحيم</div>
+  <div class="opening-sub">دعوة زفاف</div>
+  <div class="scroll-hint">مرروا لأسفل ↓</div>
+</section>
+
+<!-- ================= 2+3) الأسماء وعبارة الدعوة ================= -->
+<section id="names">
+  <div class="names-wrap reveal">
+    <div class="name" id="groom-name">محمود</div>
+    <div class="amp">&</div>
+    <div class="name" id="bride-name">أماني</div>
+  </div>
+  <div class="invite-phrase reveal">
+    بكل الحب والفرح، يسعدنا دعوتكم لمشاركتنا أجمل لحظات العمر
+  </div>
+</section>
+
+<!-- ================= 4) العد التنازلي ================= -->
+<section id="countdown">
+  <div class="eyebrow reveal">يفصلنا عن الفرحة</div>
+  <div class="count-title reveal">العد التنازلي</div>
+  <div class="count-grid reveal">
+    <div class="count-box">
+      <div class="count-num" id="cd-days">--</div>
+      <div class="count-label">يوم</div>
+    </div>
+    <div class="count-box">
+      <div class="count-num" id="cd-hours">--</div>
+      <div class="count-label">ساعة</div>
+    </div>
+    <div class="count-box">
+      <div class="count-num" id="cd-mins">--</div>
+      <div class="count-label">دقيقة</div>
+    </div>
+    <div class="count-box">
+      <div class="count-num" id="cd-secs">--</div>
+      <div class="count-label">ثانية</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5+6) تفاصيل الحفل + خرائط جوجل ================= -->
+<section id="details">
+  <div class="eyebrow reveal">تفاصيل الحفل</div>
+  <div class="details-title reveal">في انتظاركم</div>
+  <div class="details-sub reveal">نتشرف بحضوركم معنا في هذا اليوم المميز</div>
+
+  <div class="details-grid reveal">
+    <div class="detail-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <div class="detail-label">التاريخ</div>
+      <div class="detail-value" id="detail-date">9 / 7 / 2026</div>
+    </div>
+    <div class="detail-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <div class="detail-label">اليوم والوقت</div>
+      <div class="detail-value" id="detail-day">الخميس - 8:00 مساءً</div>
+    </div>
+    <div class="detail-card">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>
+      <div class="detail-label">المكان</div>
+      <div class="detail-value" id="detail-place">The Palace</div>
+    </div>
+  </div>
+
+  <a class="map-btn reveal" id="map-link" href="https://www.google.com/maps/search/?api=1&query=The%20Palace" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="9" r="2.4"/></svg>
+    فتح الموقع على خرائط جوجل
+  </a>
+</section>
+
+<!-- ================= 7) تأكيد الحضور RSVP ================= -->
+<section id="rsvp">
+  <div class="eyebrow reveal">نتشرف بتأكيدكم</div>
+  <div class="details-title reveal">تأكيد الحضور</div>
+
+  <form class="rsvp-form reveal" id="rsvp-form">
+    <div class="field">
+      <label for="rsvp-name">الاسم</label>
+      <input type="text" id="rsvp-name" placeholder="اكتب اسمك هنا" required>
+    </div>
+    <div class="field">
+      <label for="rsvp-count">عدد الحضور</label>
+      <select id="rsvp-count" required>
+        <option value="1">شخص واحد</option>
+        <option value="2">شخصان</option>
+        <option value="3">3 أشخاص</option>
+        <option value="4">4 أشخاص</option>
+        <option value="5+">5 أشخاص فأكثر</option>
+      </select>
+    </div>
+    <button type="submit" class="rsvp-btn">تأكيد الحضور</button>
+    <div class="rsvp-success" id="rsvp-success">تم تسجيل تأكيدكم بنجاح، شكرًا لكم! 🌸</div>
+  </form>
+</section>
+
+<!-- ================= 8) قسم ختامي ================= -->
+<section id="closing">
+  <div class="closing-text reveal">وجودكم يسعدنا ويكمل فرحتنا</div>
+  <div class="divider reveal"><span class="line"></span><span class="diamond"></span><span class="line"></span></div>
+  <div class="closing-names reveal">محمود &amp; أماني</div>
+</section>
+
+<!-- ================= 10) زر تشغيل/إيقاف الموسيقى ================= -->
+<!-- ضع رابط ملف الموسيقى الخاص بك في src بالأسفل -->
+<audio id="bg-music" loop preload="none">
+  <source src="REPLACE_WITH_YOUR_MUSIC_FILE.mp3" type="audio/mpeg">
+</audio>
+<button class="music-toggle" id="music-toggle" aria-label="تشغيل/إيقاف الموسيقى">
+  <div class="music-bars"><span></span><span></span><span></span></div>
+</button>
+
+<script>
+  // ============ Reveal on scroll ============
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el=> io.observe(el));
+
+  // ============ Countdown ============
+  // عدّل التاريخ والوقت المستهدف من هنا (صيغة: سنة-شهر-يوم T ساعة:دقيقة:ثانية)
+  const WEDDING_DATE = new Date('2026-07-09T20:00:00+02:00').getTime();
+
+  function updateCountdown(){
+    const now = new Date().getTime();
+    const diff = WEDDING_DATE - now;
+    if(diff <= 0){
+      document.getElementById('cd-days').textContent = '0';
+      document.getElementById('cd-hours').textContent = '0';
+      document.getElementById('cd-mins').textContent = '0';
+      document.getElementById('cd-secs').textContent = '0';
+      return;
+    }
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+    const mins = Math.floor((diff % (1000*60*60)) / (1000*60));
+    const secs = Math.floor((diff % (1000*60)) / 1000);
+
+    document.getElementById('cd-days').textContent = days;
+    document.getElementById('cd-hours').textContent = hours;
+    document.getElementById('cd-mins').textContent = mins;
+    document.getElementById('cd-secs').textContent = secs;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ============ RSVP (تجريبي - يعرض رسالة نجاح فقط، بدون إرسال فعلي) ============
+  document.getElementById('rsvp-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('rsvp-success').classList.add('show');
+    this.reset();
+  });
+
+  // ============ Music toggle ============
+  const musicBtn = document.getElementById('music-toggle');
+  const music = document.getElementById('bg-music');
+  let playing = false;
+  musicBtn.addEventListener('click', ()=>{
+    if(!playing){
+      music.play().catch(()=>{ /* الملف غير موجود بعد - أضف رابط الموسيقى في وسم audio بالأعلى */ });
+      musicBtn.classList.add('playing');
+    } else {
+      music.pause();
+      musicBtn.classList.remove('playing');
+    }
+    playing = !playing;
+  });
+</script>
+
+<!-- =========================================================================
+     دليل التعديل السريع — غيّر بياناتك من هنا:
+
+     1) الأسماء:
+        - ابحث عن id="groom-name" و id="bride-name" (قسم الأسماء)
+        - وأيضًا "محمود &amp; أماني" في القسم الختامي (closing-names)
+
+     2) تاريخ ووقت الحفل (للعد التنازلي):
+        - في الجافاسكريبت، غيّر متغير WEDDING_DATE:
+          const WEDDING_DATE = new Date('2026-07-09T20:00:00+02:00').getTime();
+          (الصيغة: سنة-شهر-يوم T ساعة:دقيقة:ثانية+فرق التوقيت)
+
+     3) تفاصيل الحفل المعروضة (بطاقات التاريخ/اليوم/المكان):
+        - id="detail-date"  → نص التاريخ
+        - id="detail-day"   → اليوم والوقت
+        - id="detail-place" → اسم القاعة/المكان
+
+     4) رابط خرائط جوجل:
+        - في زر <a id="map-link" href="..."> غيّر الرابط لرابط الموقع الفعلي
+          من Google Maps (افتح الموقع على الخرائط ثم انسخ الرابط من المتصفح)
+
+     5) الموسيقى الخلفية:
+        - في وسم <audio id="bg-music">، استبدل
+          "REPLACE_WITH_YOUR_MUSIC_FILE.mp3" برابط ملف الموسيقى الخاص بك
+
+     6) الألوان والخطوط:
+        - كل الألوان والخطوط معرّفة في أعلى ملف CSS داخل ":root"
+          (--cream, --gold, --blush, --ink, --font-display, --font-body)
+          غيّرها من مكان واحد وهتتغير في كل الصفحة.
+   ========================================================================== -->
+
+</body>
+</html>
